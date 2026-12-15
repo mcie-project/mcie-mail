@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.iso
+*.iso.sha256
+*.iso.log
+SHA256SUMS*
+iso/reponses.cfg
+reponses.cfg
