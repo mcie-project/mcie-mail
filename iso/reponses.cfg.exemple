@@ -1,0 +1,10 @@
+# Réponses MCIE pour une installation sans questions (copier en « reponses.cfg » à côté de construire-iso.sh).
+# ATTENTION : ce fichier est copié EN CLAIR sur l'ISO. Ne diffusez pas une ISO construite avec lui.
+# TYPE : serveur (ligne de commande, sans interface graphique) ou bureau (Xfce + Firefox sur l'administration)
+TYPE=serveur
+DOMAINE=inframcie.fr
+HOTE=mail.inframcie.fr
+# EMAIL_LE : facultatif ; e-mail Let's Encrypt (hors de ce serveur). Avec lui, le premier démarrage lance
+# « mcie-configurer-domaine » et demande le certificat (enregistrement A et redirection 80 -> 10080 prêts).
+EMAIL_LE=
+MDP_ADMIN=Changez-moi-12-caracteres-min

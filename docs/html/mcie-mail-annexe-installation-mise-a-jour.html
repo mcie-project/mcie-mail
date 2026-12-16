@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guide d&#x27;installation et de mise à jour — MCIE Mail 2.5.2 pour Debian 13</title><style>/* Guides MCIE Mail — écran (HTML) et impression (PDF, WeasyPrint) */
+:root { --navy:#1F3A5F; --bleu:#2F6FB0; --teal:#0E7C86; --orange:#D9731A; --gris:#5F6B7A; --fond:#F4F6F9; --ligne:#D5DCE5; --texte:#1D2430; }
+* { box-sizing: border-box; }
+html { font-family: Inter, "DejaVu Sans", "Segoe UI", Arial, sans-serif; color: var(--texte); font-size: 15px; line-height: 1.55; }
+body { margin: 0; background: #fff; }
+a { color: var(--bleu); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; font-weight: 700; }
+h1 { font-size: 1.9rem; border-bottom: 4px solid var(--orange); padding-bottom: .3em; margin-top: 1.2em; }
+h2 { font-size: 1.4rem; margin-top: 1.8em; padding-bottom: .2em; border-bottom: 1.5px solid var(--ligne); }
+h3 { font-size: 1.12rem; margin-top: 1.4em; color: var(--teal); }
+p, li { margin: .45em 0; }
+code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: .86em; background: #EEF2F7; padding: .08em .35em; border-radius: 4px; color: #23395B; overflow-wrap: anywhere; }
+pre { background: #1E2633; color: #E8EDF4; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.45; }
+pre code { background: none; color: inherit; padding: 0; font-size: 1em; overflow-wrap: normal; }
+.tw { overflow-x: auto; margin: 1em 0; }
+table { border-collapse: collapse; width: 100%; font-size: .87rem; }
+th { background: var(--navy); color: #fff; text-align: left; padding: 7px 9px; font-weight: 700; }
+td { border-bottom: 1px solid var(--ligne); padding: 6px 9px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--fond); }
+figure { margin: 1.4em 0; text-align: center; }
+figure img { width: 100%; max-width: 960px; height: auto; border: 1px solid var(--ligne); border-radius: 10px; }
+figcaption { font-size: .82rem; color: var(--gris); margin-top: .4em; font-style: italic; }
+.encadre { border-left: 5px solid var(--orange); background: #FCEEDF; padding: 8px 16px; border-radius: 0 8px 8px 0; margin: 1.1em 0; }
+.encadre p { margin: .35em 0; }
+
+/* ---- couverture */
+.couverture { position: relative; background: linear-gradient(160deg, #1F3A5F 0%, #234B73 55%, #0E7C86 100%); color: #fff; padding: 60px 56px; border-radius: 14px; margin: 24px 0 30px; overflow: hidden; }
+.couverture .bandeau { position: absolute; top: 0; left: 0; right: 0; height: 10px; background: var(--orange); }
+.couverture .marque { font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; font-weight: 700; }
+.couverture .num { margin-top: 26px; display: inline-block; background: var(--orange); padding: 4px 14px; border-radius: 20px; font-weight: 700; font-size: .95rem; }
+.couverture h1.titre { color: #fff; border: 0; font-size: 2.6rem; margin: .35em 0 .2em; padding: 0; }
+.couverture .sous { font-size: 1.15rem; opacity: .92; max-width: 760px; }
+.couverture .couv-img { width: 100%; margin: 26px 0 18px; border-radius: 10px; background: #fff; border: 0; }
+.couverture .pied { font-size: .92rem; opacity: .9; border-top: 1px solid rgba(255,255,255,.35); padding-top: 14px; }
+
+/* ---- sommaire */
+.sommaire { list-style: none; padding: 0; margin: 0; }
+.sommaire li { margin: 0; }
+.sommaire li.n1 { font-weight: 700; margin-top: .7em; color: var(--navy); font-size: 1.02em; }
+.sommaire li.n2 { font-weight: 600; margin-top: .35em; }
+.sommaire li.n3 { padding-left: 1.4em; font-size: .93em; }
+.som-page h2.nonum { border: 0; }
+.partie > h1 { page-break-before: always; }
+
+/* ---- écran : navigation latérale */
+@media screen {
+  nav.cote { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; overflow-y: auto; background: var(--fond); border-right: 1px solid var(--ligne); padding: 18px 16px 40px; font-size: .86rem; }
+  .cote-titre { font-weight: 800; color: var(--navy); font-size: 1rem; margin-bottom: 10px; }
+  nav .guides { list-style: none; padding: 0; margin: 0 0 14px; border-bottom: 1px solid var(--ligne); padding-bottom: 10px; }
+  nav .guides li { margin: 3px 0; }
+  nav .guides a { font-weight: 600; }
+  main { margin-left: 300px; padding: 10px 48px 80px; max-width: 1180px; }
+  .som-page { display: none; }
+  @media (max-width: 900px) { nav.cote { position: static; width: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--ligne); } main { margin-left: 0; padding: 8px 16px 60px; } .couverture { padding: 34px 22px; } }
+  body.index main { margin-left: 300px; max-width: 900px; }
+  .carte { border: 1px solid var(--ligne); border-left: 6px solid var(--teal); border-radius: 10px; padding: 6px 20px; margin: 16px 0; }
+  .carte h2 { border: 0; }
+}
+
+/* ---- impression / PDF */
+@media print {
+  nav.cote { display: none; }
+  html { font-size: 10pt; line-height: 1.45; }
+  @page { size: A4; margin: 20mm 16mm 18mm 16mm;
+    @top-left { content: "MCIE Mail"; font: 700 8pt Inter, "DejaVu Sans"; color: #1F3A5F; }
+    @top-right { content: string(titre); font: 8pt Inter, "DejaVu Sans"; color: #5F6B7A; }
+    @bottom-right { content: "Page " counter(page) " / " counter(pages); font: 8pt Inter, "DejaVu Sans"; color: #5F6B7A; }
+    @bottom-left { content: "inframcie.fr — Martins & Cie"; font: 8pt Inter, "DejaVu Sans"; color: #5F6B7A; }
+  }
+  @page couv { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; } @bottom-left { content: none; } }
+  main { string-set: titre attr(data-titre); }
+  .couverture { page: couv; height: 297mm; margin: 0; border-radius: 0; padding: 26mm 20mm 18mm; page-break-after: always; }
+  .couverture h1.titre { font-size: 30pt; }
+  .couverture .sous { font-size: 13pt; }
+  .couverture .couv-img { margin: 14mm 0 10mm; }
+  .couverture .pied { position: absolute; bottom: 18mm; left: 20mm; right: 20mm; }
+  .som-page { page-break-after: always; }
+  .som-page .sommaire a::after { content: leader('.') target-counter(attr(href), page); color: #5F6B7A; }
+  .som-page .sommaire a { color: var(--texte); }
+  .som-page .sommaire li.n2 { margin-top: .5em; }
+  h1 { page-break-before: auto; font-size: 20pt; }
+  h2 { font-size: 14pt; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; page-break-after: avoid; }
+  h2, h3 { break-after: avoid; }
+  figure { page-break-inside: avoid; margin: 10px 0 14px; }
+  figure img { max-width: 100%; border-radius: 6px; }
+  table { font-size: 8.2pt; }
+  th, td { padding: 4px 6px; }
+  tr { page-break-inside: avoid; }
+  pre { font-size: 7.6pt; white-space: pre-wrap; page-break-inside: avoid; }
+  code { font-size: 8pt; }
+  .encadre { page-break-inside: avoid; }
+  a { color: inherit; }
+}
+
+/* ---- menus (version 2) */
+.menu-haut { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; }
+.menu-haut a { background: var(--navy); color: #fff; padding: 6px 11px; border-radius: 6px; font-size: .82rem; font-weight: 600; text-decoration: none; }
+.menu-haut a:hover, .menu-haut a.actif { background: var(--orange); }
+.menu-guide { border: 1px solid var(--ligne); border-top: 5px solid var(--orange); border-radius: 10px; padding: 6px 22px 16px; margin: 20px 0; }
+.menu-table td.mnum { font-size: 1.6em; font-weight: 800; color: var(--orange); text-align: center; width: 48px; vertical-align: middle; }
+.menu-table td span { color: var(--gris); font-size: .92em; }
+.haut { text-align: right; font-size: .85rem; }
+.couverture h1.titre { bookmark-level: none; }
+h2.nonum, h3.nonum { bookmark-level: none; }
+@media screen {
+  .menu-haut { position: sticky; top: 0; z-index: 5; background: #fff; padding: 8px 0; border-bottom: 1px solid var(--ligne); }
+}
+@media print {
+  .menu-haut, .haut { display: none; }
+  .menu-guide { page-break-after: always; border-radius: 0; }
+  .menu-guide h2 { bookmark-level: 1; bookmark-label: "Menu du guide"; }
+  .som-page h2 { bookmark-level: 1; bookmark-label: "Sommaire"; }
+}
+
+/* ---- menus intégrés (version 3) */
+.menu-integre { display: flex; gap: 22px; border: 1px solid var(--ligne); border-top: 5px solid var(--teal); border-radius: 10px; padding: 8px 20px 12px; margin: 18px 0 26px; background: #FBFCFD; }
+.menu-integre .mi-col { flex: 1; }
+.menu-integre h3 { margin: .5em 0 .4em; color: var(--teal); }
+.menu-integre ul { list-style: none; padding: 0; margin: 0; }
+.menu-integre li { margin: 3px 0; }
+.menu-integre ol { margin: 0; padding-left: 1.4em; }
+.menu-integre ol li { margin: 2px 0; }
+.menu-integre li.ici a { font-weight: 800; color: var(--orange); }
+.mnum2 { display: inline-block; min-width: 1.6em; text-align: center; background: var(--navy); color: #fff; border-radius: 4px; font-weight: 700; font-size: .85em; margin-right: 4px; }
+li.ici .mnum2 { background: var(--orange); }
+.menu-partie { border-left: 5px solid var(--teal); background: #F3F8F9; padding: 6px 16px 10px; border-radius: 0 8px 8px 0; margin: 10px 0 18px; }
+.menu-partie h3 { margin: .4em 0; color: var(--teal); }
+.menu-partie ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+.mp-autres { font-size: .85em; color: var(--gris); margin-top: .6em; }
+.nav-bas { display: flex; justify-content: space-between; gap: 12px; margin: 34px 0 10px; padding-top: 12px; border-top: 2px solid var(--ligne); }
+.nav-bas a { background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: .9rem; }
+figure img[src^="data:image/jpeg"] { box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+@media print {
+  .menu-integre { page-break-inside: avoid; background: #fff; }
+  .menu-integre h3 { bookmark-level: none; }
+  .menu-partie { page-break-inside: avoid; }
+  .menu-partie h3 { bookmark-level: none; }
+  .nav-bas { page-break-inside: avoid; }
+  .nav-bas a { color: #fff; }
+  .menu-integre, .menu-partie { font-size: 9pt; }
+}
+.menu-integre ol, .menu-partie ol { list-style: none; padding-left: 0; }
+figure img { width: auto; max-width: 100%; }
+@media print {
+  figure img { max-height: 180mm; width: auto; max-width: 100%; }
+  figure { page-break-inside: avoid; }
+}
+
+ul.guides li.sep{margin:10px 0 4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7;list-style:none}
+.carte.manuel{border-left:5px solid #0b6e8a}
+</style></head><body><nav class="cote"><div class="cote-titre">MCIE Mail 2.5.2<br><small>pour Debian 13</small></div><ul class="guides"><li><a href="index.html"><b>Accueil de la documentation</b></a></li><li><a href="mcie-mail-rapport-projet.html"><b>Rapport de projet</b></a></li><li><a href="mcie-mail-annexe-schema-synology.html"><b>Annexe A</b> · Schéma Synology</a></li><li><a href="mcie-mail-annexe-routeur-physique.html"><b>Annexe B</b> · Routeur physique</a></li><li><a href="mcie-mail-annexe-installation-mise-a-jour.html"><b>Annexe C</b> · Installation et mise à jour</a></li><li><a href="mcie-mail-manuel-1-installation-iso.html"><b>Manuel 1</b> · Installer et configurer l&#x27;ISO Debian 13 avec les applications web</a></li><li><a href="mcie-mail-manuel-2-mcie-mail-server.html"><b>Manuel 2</b> · MCIE Mail Server : l&#x27;application d&#x27;administration</a></li><li><a href="mcie-mail-manuel-3-mcie-webmail.html"><b>Manuel 3</b> · MCIE Webmail : la messagerie web des utilisateurs</a></li><li><a href="mcie-mail-manuel-4-creation-iso.html"><b>Manuel 4</b> · Créer l&#x27;ISO Debian 13 avec les applications intégrées</a></li><li><a href="mcie-mail-guide-complet.html"><b>Guide complet</b></a></li><li class="sep">Les guides séparés</li><li><a href="mcie-mail-00-de-a-a-z.html">0. De A à Z</a></li><li><a href="mcie-mail-01-installation.html">1. Guide d&#x27;installation</a></li><li><a href="mcie-mail-02-configuration-base.html">2. Guide de configuration de base</a></li><li><a href="mcie-mail-03-interface.html">3. Guide de l&#x27;interface d&#x27;administration</a></li><li><a href="mcie-mail-04-reseau.html">4. Guide réseau</a></li><li><a href="mcie-mail-05-dns.html">5. Guide DNS et délivrabilité</a></li><li><a href="mcie-mail-06-exploitation.html">6. Guide d&#x27;exploitation</a></li><li><a href="mcie-mail-07-construction-iso.html">7. Guide de construction de l&#x27;ISO</a></li><li><a href="mcie-mail-08-points-critiques.html">8. Guide des points critiques</a></li><li><a href="mcie-mail-09-mise-en-service.html">9. Guide d&#x27;utilisation et de mise en service</a></li><li><a href="mcie-mail-10-webmail.html">10. Guide du webmail MCIE Webmail</a></li></ul><div class="cote-som"><ul class="sommaire"><li class="n2"><a href="#1-ce-qu-il-faut">1. Ce qu'il faut</a></li><li class="n2"><a href="#2-trois-facons-d-installer">2. Trois façons d'installer</a></li><li class="n2"><a href="#3-methode-a-iso-sur-machine-physique-ou-vmware">3. Méthode A — ISO sur machine physique ou VMware</a></li><li class="n3"><a href="#3-1-fabriquer-l-iso">3.1 Fabriquer l'ISO</a></li><li class="n3"><a href="#3-2-copier-l-iso">3.2 Copier l'ISO</a></li><li class="n3"><a href="#3-3-installer">3.3 Installer</a></li><li class="n2"><a href="#4-methode-b-zips-sur-une-debian-13-existante">4. Méthode B — zips sur une Debian 13 existante</a></li><li class="n2"><a href="#5-apres-l-installation">5. Après l'installation</a></li><li class="n2"><a href="#6-mettre-a-jour-depuis-github">6. Mettre à jour depuis GitHub</a></li><li class="n3"><a href="#6-1-depuis-le-portail">6.1 Depuis le portail</a></li><li class="n3"><a href="#6-2-en-console-ou-depuis-le-bureau">6.2 En console ou depuis le bureau</a></li><li class="n3"><a href="#6-3-sans-internet">6.3 Sans Internet</a></li><li class="n3"><a href="#6-4-ce-que-fait-la-mise-a-jour">6.4 Ce que fait la mise à jour</a></li><li class="n3"><a href="#6-5-revenir-en-arriere">6.5 Revenir en arrière</a></li><li class="n2"><a href="#7-correctif-2-5-1-message-error-5-dans-l-assistant-de-demarrage">7. Correctif 2.5.1 : message « error 5 » dans l'assistant de démarrage</a></li><li class="n2"><a href="#7-bis-meme-certificat-tls-pour-le-webmail-2-5-2">7 bis. Même certificat TLS pour le webmail (2.5.2)</a></li><li class="n2"><a href="#8-menus-dans-une-autre-langue-ex-alimentation">8. Menus dans une autre langue (ex. Alimentation)</a></li><li class="n2"><a href="#9-si-quelque-chose-ne-va-pas">9. Si quelque chose ne va pas</a></li><li class="n2"><a href="#10-publier-une-nouvelle-version-mainteneur">10. Publier une nouvelle version (mainteneur)</a></li></ul></div></nav><main data-titre="Guide d&#x27;installation et de mise à jour"><section class="couverture"><div class="bandeau"></div><div class="marque">MCIE Mail pour Debian 13</div><div class="num">Annexe — Installation et mise à jour</div><h1 class="titre">Guide d&#x27;installation et de mise à jour</h1><p class="sous">Installer MCIE Mail Server et MCIE Webmail sur Debian 13 (ISO, zips ou machine physique), mettre à jour depuis GitHub (profil mcie-project), appliquer le correctif 2.5.1 « error 5 », revenir en arrière</p><img class="couv-img" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiB3aWR0aD0iOTYwIiBoZWlnaHQ9IjU2MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZGRkZGRiIvPjx0ZXh0IHg9IjQ4MCIgeT0iMzAiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxRjNBNUYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI3MDAiPkFyY2hpdGVjdHVyZSBkZSBNQ0lFIE1haWwgU2VydmVyIChEZWJpYW4gMTMpPC90ZXh0PjxwYXRoIGQ9Ik00MCw2MCBjLTMwLDAgLTM4LC0zOCAtOCwtNDYgYzQsLTMwIDUyLC0zNiA2NCwtMTAgYzE0LC0yNCA2NCwtMTggNjQsMTQgYzMyLDAgMzYsNDIgNCw0MiB6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMCw3MCkgc2NhbGUoMS4xMjUsMS4yNSkgdHJhbnNsYXRlKC0yLC0yKSIgZmlsbD0iI0U4RjBGQSIgc3Ryb2tlPSIjMkY2RkIwIiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjExMCIgeT0iMTIwIiBmb250LWZhbWlseT0iSW50ZXIsICdEZWphVnUgU2FucycsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmaWxsPSIjMUYzQTVGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNzAwIj5JbnRlcm5ldDwvdGV4dD48dGV4dCB4PSIxMTAiIHk9IjEzOCIgZm9udC1mYW1pbHk9IkludGVyLCAnRGVqYVZ1IFNhbnMnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzVGNkI3QSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+R21haWwsIE91dGxvb2vigKY8L3RleHQ+PHJlY3QgeD0iMjUwIiB5PSI4NSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI3MCIgcng9IjEwIiBmaWxsPSIjRkNFRURGIiBzdHJva2U9IiNEOTczMUEiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjI1MCIgeT0iODUiIHdpZHRoPSI2IiBoZWlnaHQ9IjcwIiByeD0iMyIgZmlsbD0iI0Q5NzMxQSIgc3Ryb2tlPSIjRDk3MzFBIiBzdHJva2Utd2lkdGg9IjAiIG9wYWNpdHk9IjEiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjQsMTA2KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDk3MzFBIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMiIgeT0iMTAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMiIgcng9IjMiLz48cGF0aCBkPSJNOCAxMCBMNiAzIE0yMCAxMCBMMjIgMyIvPjxjaXJjbGUgY3g9IjgiIGN5PSIxNiIgcj0iMSIgZmlsbD0iI0Q5NzMxQSIvPjxjaXJjbGUgY3g9IjEzIiBjeT0iMTYiIHI9IjEiIGZpbGw9IiNEOTczMUEiLz48L2c+PHRleHQgeD0iMzQ4IiB5PSIxMTcuMiIgZm9udC1mYW1pbHk9IkludGVyLCAnRGVqYVZ1IFNhbnMnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzFEMjQzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjcwMCI+Qm94IC8gcm91dGV1cjwvdGV4dD48dGV4dCB4PSIzNDgiIHk9IjEzNi4yIiBmb250LWZhbWlseT0iSW50ZXIsICdEZWphVnUgU2FucycsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiM1RjZCN0EiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiPk5BVCArIHBhcmUtZmV1PC90ZXh0PjxkZWZzPjxtYXJrZXIgaWQ9Im1ncmlzZCIgbWFya2VyV2lkdGg9IjEwIiBtYXJrZXJIZWlnaHQ9IjEwIiByZWZYPSI4LjUiIHJlZlk9IjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiM1RjZCN0EiLz48L21hcmtlcj48L2RlZnM+PGxpbmUgeDE9IjIwMCIgeTE9IjEyMCIgeDI9IjI1MCIgeTI9IjEyMCIgc3Ryb2tlPSIjNUY2QjdBIiBzdHJva2Utd2lkdGg9IjIuMiIgbWFya2VyLWVuZD0idXJsKCNtZ3Jpc2QpIiBtYXJrZXItc3RhcnQ9InVybCgjbWdyaXNkKSIvPjxyZWN0IHg9IjQ1MCIgeT0iNjAiIHdpZHRoPSI0OTAiIGhlaWdodD0iNDgwIiByeD0iMTQiIGZpbGw9IiNGMkY0RjciIHN0cm9rZT0iIzFGM0E1RiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNDcwIiB5PSI4OCIgZm9udC1mYW1pbHk9IkludGVyLCAnRGVqYVZ1IFNhbnMnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzFGM0E1RiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNzAwIj5TZXJ2ZXVyIERlYmlhbiAxMyDCqyB0cml4aWUgwrsgIOKAlCAgbWFpbC5leGVtcGxlLmZyPC90ZXh0PjxyZWN0IHg9IjQ3MCIgeT0iMTA1IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjYyIiByeD0iMTAiIGZpbGw9IiNGQkU1RTIiIHN0cm9rZT0iI0MwMzkyQiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PHJlY3QgeD0iNDcwIiB5PSIxMDUiIHdpZHRoPSI2IiBoZWlnaHQ9IjYyIiByeD0iMyIgZmlsbD0iI0MwMzkyQiIgc3Ryb2tlPSIjQzAzOTJCIiBzdHJva2Utd2lkdGg9IjAiIG9wYWNpdHk9IjEiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0ODQsMTIyKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQzAzOTJCIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE0IDI2IGMtNiAwIC05IC00IC05IC05IGMwIC01IDQgLTcgNSAtMTIgYzMgMyA0IDUgNCA4IGMyIC0xIDMgLTMgMyAtNSBjMyAzIDUgNiA1IDEwIGMwIDUgLTMgOCAtOCA4IHoiLz48L2c+PHRleHQgeD0iNTkzIiB5PSIxMzMuMiIgZm9udC1mYW1pbHk9IkludGVyLCAnRGVqYVZ1IFNhbnMnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFEMjQzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjcwMCI+bmZ0YWJsZXMgKyBmYWlsMmJhbjwvdGV4dD48dGV4dCB4PSI1OTMiIHk9IjE1Mi4yIiBmb250LWZhbWlseT0iSW50ZXIsICdEZWphVnUgU2FucycsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiM1RjZCN0EiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiPmZpbHRyYWdlIGV0IGJhbm5pc3NlbWVudDwvdGV4dD48cmVjdCB4PSI3MTAiIHk9IjEwNSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI2MiIgcng9IjEwIiBmaWxsPSIjRThGMEZBIiBzdHJva2U9IiMyRjZGQjAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjcxMCIgeT0iMTA1IiB3aWR0aD0iNiIgaGVpZ2h0PSI2MiIgcng9IjMiIGZpbGw9IiMyRjZGQjAiIHN0cm9rZT0iIzJGNkZCMCIgc3Ryb2tlLXdpZHRoPSIwIiBvcGFjaXR5PSIxIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzI0LDEyMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJGNkZCMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIiIHk9IjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxOCIgcng9IjIiLz48cGF0aCBkPSJNMiA3IEwxNCAxNSBMMjYgNyIvPjwvZz48dGV4dCB4PSI4MzMiIHk9IjEzMy4yIiBmb250LWZhbWlseT0iSW50ZXIsICdEZWphVnUgU2FucycsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMUQyNDMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNzAwIj5Qb3N0Zml4IDMuMTA8L3RleHQ+PHRleHQgeD0iODMzIiB5PSIxNTIuMiIgZm9udC1mYW1pbHk9IkludGVyLCAnRGVqYVZ1IFNhbnMnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmaWxsPSIjNUY2QjdBIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNDAwIj5TTVRQIDEwMDI1IC8gMTA0NjUgLyAxMDU4NzwvdGV4dD48cmVjdCB4PSI3MTAiIHk9IjE5NSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI2MiIgcng9IjEwIiBmaWxsPSIjRUVFOUY3IiBzdHJva2U9IiM2QjRGQTAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjcxMCIgeT0iMTk1IiB3aWR0aD0iNiIgaGVpZ2h0PSI2MiIgcng9IjMiIGZpbGw9IiM2QjRGQTAiIHN0cm9rZT0iIzZCNEZBMCIgc3Ryb2tlLXdpZHRoPSIwIiBvcGFjaXR5PSIxIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzI0LDIxMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZCNEZBMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNCAyIEwyNSA2IFYxMyBDMjUgMjAgMjAgMjQgMTQgMjYgQzggMjQgMyAyMCAzIDEzIFY2IFoiLz48cGF0aCBkPSJNOSAxNCBMMTMgMTggTDE5IDEwIi8+PC9nPjx0ZXh0IHg9IjgzMyIgeT0iMjIzLjIiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxRDI0MzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI3MDAiPlJzcGFtZCArIFJlZGlzPC90ZXh0Pjx0ZXh0IHg9IjgzMyIgeT0iMjQyLjIiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEuNSIgZmlsbD0iIzVGNkI3QSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+YW50aXNwYW0sIERLSU0sIERNQVJDPC90ZXh0PjxyZWN0IHg9IjQ3MCIgeT0iMTk1IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjYyIiByeD0iMTAiIGZpbGw9IiNFRUU5RjciIHN0cm9rZT0iIzZCNEZBMCIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PHJlY3QgeD0iNDcwIiB5PSIxOTUiIHdpZHRoPSI2IiBoZWlnaHQ9IjYyIiByeD0iMyIgZmlsbD0iIzZCNEZBMCIgc3Ryb2tlPSIjNkI0RkEwIiBzdHJva2Utd2lkdGg9IjAiIG9wYWNpdHk9IjEiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0ODQsMjEyKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNkI0RkEwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE0IDIgTDI1IDYgVjEzIEMyNSAyMCAyMCAyNCAxNCAyNiBDOCAyNCAzIDIwIDMgMTMgVjYgWiIvPjxwYXRoIGQ9Ik05IDE0IEwxMyAxOCBMMTkgMTAiLz48L2c+PHRleHQgeD0iNTkzIiB5PSIyMjMuMiIgZm9udC1mYW1pbHk9IkludGVyLCAnRGVqYVZ1IFNhbnMnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFEMjQzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjcwMCI+Q2xhbUFWPC90ZXh0Pjx0ZXh0IHg9IjU5MyIgeT0iMjQyLjIiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEuNSIgZmlsbD0iIzVGNkI3QSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+YW50aXZpcnVzIChmYWN1bHRhdGlmKTwvdGV4dD48cmVjdCB4PSI3MTAiIHk9IjI4NSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI2MiIgcng9IjEwIiBmaWxsPSIjRTJGM0Y0IiBzdHJva2U9IiMwRTdDODYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjcxMCIgeT0iMjg1IiB3aWR0aD0iNiIgaGVpZ2h0PSI2MiIgcng9IjMiIGZpbGw9IiMwRTdDODYiIHN0cm9rZT0iIzBFN0M4NiIgc3Ryb2tlLXdpZHRoPSIwIiBvcGFjaXR5PSIxIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzI0LDMwMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBFN0M4NiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxlbGxpcHNlIGN4PSIxNCIgY3k9IjYiIHJ4PSIxMSIgcnk9IjQiLz48cGF0aCBkPSJNMyA2IHYxNiBjMCAyIDUgNCAxMSA0IHMxMSAtMiAxMSAtNCBWNiBNMyAxNCBjMCAyIDUgNCAxMSA0IHMxMSAtMiAxMSAtNCIvPjwvZz48dGV4dCB4PSI4MzMiIHk9IjMxMy4yIiBmb250LWZhbWlseT0iSW50ZXIsICdEZWphVnUgU2FucycsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMUQyNDMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNzAwIj5Eb3ZlY290IDIuNDwvdGV4dD48dGV4dCB4PSI4MzMiIHk9IjMzMi4yIiBmb250LWZhbWlseT0iSW50ZXIsICdEZWphVnUgU2FucycsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiM1RjZCN0EiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiPklNQVBTIDEwOTkzLCBTaWV2ZSA0MTkwPC90ZXh0PjxyZWN0IHg9IjQ3MCIgeT0iMjg1IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjYyIiByeD0iMTAiIGZpbGw9IiNFMkYzRjQiIHN0cm9rZT0iIzBFN0M4NiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PHJlY3QgeD0iNDcwIiB5PSIyODUiIHdpZHRoPSI2IiBoZWlnaHQ9IjYyIiByeD0iMyIgZmlsbD0iIzBFN0M4NiIgc3Ryb2tlPSIjMEU3Qzg2IiBzdHJva2Utd2lkdGg9IjAiIG9wYWNpdHk9IjEiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0ODQsMzAyKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEU3Qzg2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGVsbGlwc2UgY3g9IjE0IiBjeT0iNiIgcng9IjExIiByeT0iNCIvPjxwYXRoIGQ9Ik0zIDYgdjE2IGMwIDIgNSA0IDExIDQgczExIC0yIDExIC00IFY2IE0zIDE0IGMwIDIgNSA0IDExIDQgczExIC0yIDExIC00Ii8+PC9nPjx0ZXh0IHg9IjU5MyIgeT0iMzEzLjIiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxRDI0MzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI3MDAiPkJvw650ZXMgTWFpbGRpcjwvdGV4dD48dGV4dCB4PSI1OTMiIHk9IjMzMi4yIiBmb250LWZhbWlseT0iSW50ZXIsICdEZWphVnUgU2FucycsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiM1RjZCN0EiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiPi92YXIvbWFpbC92aG9zdHMvZG9tL2NvbXB0ZTwvdGV4dD48cmVjdCB4PSI0NzAiIHk9IjM4MCIgd2lkdGg9IjQ1MCIgaGVpZ2h0PSI3MCIgcng9IjEwIiBmaWxsPSIjRjJGNEY3IiBzdHJva2U9IiMxRjNBNUYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjQ3MCIgeT0iMzgwIiB3aWR0aD0iNiIgaGVpZ2h0PSI3MCIgcng9IjMiIGZpbGw9IiMxRjNBNUYiIHN0cm9rZT0iIzFGM0E1RiIgc3Ryb2tlLXdpZHRoPSIwIiBvcGFjaXR5PSIxIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDg0LDQwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFGM0E1RiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMCIgcng9IjIiLz48cmVjdCB4PSIyIiB5PSIxNiIgd2lkdGg9IjI0IiBoZWlnaHQ9IjEwIiByeD0iMiIvPjxjaXJjbGUgY3g9IjciIGN5PSI3IiByPSIxIiBmaWxsPSIjMUYzQTVGIi8+PGNpcmNsZSBjeD0iNyIgY3k9IjIxIiByPSIxIiBmaWxsPSIjMUYzQTVGIi8+PC9nPjx0ZXh0IHg9IjcxMyIgeT0iNDEyLjIiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMxRDI0MzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI3MDAiPk1DSUUgTWFpbCBTZXJ2ZXIgKGludGVyZmFjZSB3ZWIpPC90ZXh0Pjx0ZXh0IHg9IjcxMyIgeT0iNDMxLjIiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEuNSIgZmlsbD0iIzVGNkI3QSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+YWRtaW4gMTA5OTkg4oCiIEhUVFBTIHB1YmxpYyAxMDQ0MyDigKIgSFRUUCAxMDA4MDwvdGV4dD48cmVjdCB4PSI0NzAiIHk9IjQ2NSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI1OCIgcng9IjEwIiBmaWxsPSIjRkZGNkQ5IiBzdHJva2U9IiNCODg2MEIiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjQ3MCIgeT0iNDY1IiB3aWR0aD0iNiIgaGVpZ2h0PSI1OCIgcng9IjMiIGZpbGw9IiNCODg2MEIiIHN0cm9rZT0iI0I4ODYwQiIgc3Ryb2tlLXdpZHRoPSIwIiBvcGFjaXR5PSIxIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDg0LDQ4MCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I4ODYwQiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIiIHk9IjMiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxNyIgcng9IjIiLz48cGF0aCBkPSJNNiA5IGgxMiBNNiAxNCBoOCIvPjxjaXJjbGUgY3g9IjIxIiBjeT0iMjAiIHI9IjQiLz48cGF0aCBkPSJNMTkgMjMgbC0xIDQgbDMgLTIgbDMgMiBsLTEgLTQiLz48L2c+PHRleHQgeD0iNTkzIiB5PSI0OTEuMiIgZm9udC1mYW1pbHk9IkludGVyLCAnRGVqYVZ1IFNhbnMnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFEMjQzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjcwMCI+Q2VydGlmaWNhdHMgVExTPC90ZXh0Pjx0ZXh0IHg9IjU5MyIgeT0iNTEwLjIiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEuNSIgZmlsbD0iIzVGNkI3QSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+TGV0J3MgRW5jcnlwdCBvdSB2b3MgZmljaGllcnM8L3RleHQ+PHJlY3QgeD0iNzEwIiB5PSI0NjUiIHdpZHRoPSIyMTAiIGhlaWdodD0iNTgiIHJ4PSIxMCIgZmlsbD0iI0UzRjRFQSIgc3Ryb2tlPSIjMkU4QjU3IiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjEiLz48cmVjdCB4PSI3MTAiIHk9IjQ2NSIgd2lkdGg9IjYiIGhlaWdodD0iNTgiIHJ4PSIzIiBmaWxsPSIjMkU4QjU3IiBzdHJva2U9IiMyRThCNTciIHN0cm9rZS13aWR0aD0iMCIgb3BhY2l0eT0iMSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcyNCw0ODApIiBmaWxsPSJub25lIiBzdHJva2U9IiMyRThCNTciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMCIgY3k9IjkiIHI9IjQiLz48cGF0aCBkPSJNMyAyNCBjMCAtNiA0IC05IDcgLTkgczcgMyA3IDkiLz48cGF0aCBkPSJNMTkgOCBoNyBNMTkgMTMgaDcgTTE5IDE4IGg1Ii8+PC9nPjx0ZXh0IHg9IjgzMyIgeT0iNDkxLjIiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxRDI0MzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI3MDAiPkFubnVhaXJlIChvcHRpb24pPC90ZXh0Pjx0ZXh0IHg9IjgzMyIgeT0iNTEwLjIiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEuNSIgZmlsbD0iIzVGNkI3QSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+bG9jYWwsIExEQVAgU3lub2xvZ3ksIEFEPC90ZXh0PjxkZWZzPjxtYXJrZXIgaWQ9Im1ncmlzIiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgZmlsbD0iIzVGNkI3QSIvPjwvbWFya2VyPjwvZGVmcz48bGluZSB4MT0iNDEwIiB5MT0iMTIwIiB4Mj0iNDcwIiB5Mj0iMTMwIiBzdHJva2U9IiM1RjZCN0EiIHN0cm9rZS13aWR0aD0iMi4yIiBtYXJrZXItZW5kPSJ1cmwoI21ncmlzKSIvPjxkZWZzPjxtYXJrZXIgaWQ9Im1ncmlzIiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgZmlsbD0iIzVGNkI3QSIvPjwvbWFya2VyPjwvZGVmcz48bGluZSB4MT0iNjgwIiB5MT0iMTM2IiB4Mj0iNzEwIiB5Mj0iMTM2IiBzdHJva2U9IiM1RjZCN0EiIHN0cm9rZS13aWR0aD0iMi4yIiBtYXJrZXItZW5kPSJ1cmwoI21ncmlzKSIvPjxkZWZzPjxtYXJrZXIgaWQ9Im12aW9sZXQiIG1hcmtlcldpZHRoPSIxMCIgbWFya2VySGVpZ2h0PSIxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjNkI0RkEwIi8+PC9tYXJrZXI+PC9kZWZzPjxsaW5lIHgxPSI4MTUiIHkxPSIxNjciIHgyPSI4MTUiIHkyPSIxOTUiIHN0cm9rZT0iIzZCNEZBMCIgc3Ryb2tlLXdpZHRoPSIyLjIiIG1hcmtlci1lbmQ9InVybCgjbXZpb2xldCkiLz48ZGVmcz48bWFya2VyIGlkPSJtdmlvbGV0IiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgZmlsbD0iIzZCNEZBMCIvPjwvbWFya2VyPjwvZGVmcz48bGluZSB4MT0iNzEwIiB5MT0iMjI2IiB4Mj0iNjgwIiB5Mj0iMjI2IiBzdHJva2U9IiM2QjRGQTAiIHN0cm9rZS13aWR0aD0iMi4yIiBtYXJrZXItZW5kPSJ1cmwoI212aW9sZXQpIi8+PGRlZnM+PG1hcmtlciBpZD0ibXRlYWwiIG1hcmtlcldpZHRoPSIxMCIgbWFya2VySGVpZ2h0PSIxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMEU3Qzg2Ii8+PC9tYXJrZXI+PC9kZWZzPjxsaW5lIHgxPSI4MTUiIHkxPSIyNTciIHgyPSI4MTUiIHkyPSIyODUiIHN0cm9rZT0iIzBFN0M4NiIgc3Ryb2tlLXdpZHRoPSIyLjIiIG1hcmtlci1lbmQ9InVybCgjbXRlYWwpIi8+PHJlY3QgeD0iODE5LjY2IiB5PSIyNjIuNSIgd2lkdGg9IjM4LjY4IiBoZWlnaHQ9IjIwLjk1IiByeD0iNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjAiIG9wYWNpdHk9IjAuOTIiLz48dGV4dCB4PSI4MzkiIHk9IjI3NSIgZm9udC1mYW1pbHk9IkludGVyLCAnRGVqYVZ1IFNhbnMnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmaWxsPSIjMEU3Qzg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5MTVRQPC90ZXh0PjxkZWZzPjxtYXJrZXIgaWQ9Im10ZWFsIiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgZmlsbD0iIzBFN0M4NiIvPjwvbWFya2VyPjwvZGVmcz48bGluZSB4MT0iNzEwIiB5MT0iMzE2IiB4Mj0iNjgwIiB5Mj0iMzE2IiBzdHJva2U9IiMwRTdDODYiIHN0cm9rZS13aWR0aD0iMi4yIiBtYXJrZXItZW5kPSJ1cmwoI210ZWFsKSIvPjxkZWZzPjxtYXJrZXIgaWQ9Im1uYXZ5IiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgZmlsbD0iIzFGM0E1RiIvPjwvbWFya2VyPjwvZGVmcz48bGluZSB4MT0iNjk1IiB5MT0iMzgwIiB4Mj0iNjk1IiB5Mj0iMzUwIiBzdHJva2U9IiMxRjNBNUYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtZGFzaGFycmF5PSI1LDQiIG1hcmtlci1lbmQ9InVybCgjbW5hdnkpIi8+PHJlY3QgeD0iNjE4Ljk4NSIgeT0iMzU4LjUiIHdpZHRoPSI3Mi4wMyIgaGVpZ2h0PSIyMC45NSIgcng9IjQiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIwIiBvcGFjaXR5PSIwLjkyIi8+PHRleHQgeD0iNjU1IiB5PSIzNzEiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEuNSIgZmlsbD0iIzFGM0E1RiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+Y29uZmlndXJlPC90ZXh0PjxyZWN0IHg9IjIzMCIgeT0iMzAwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjcwIiByeD0iMTAiIGZpbGw9IiNGMkY0RjciIHN0cm9rZT0iIzVGNkI3QSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PHJlY3QgeD0iMjMwIiB5PSIzMDAiIHdpZHRoPSI2IiBoZWlnaHQ9IjcwIiByeD0iMyIgZmlsbD0iIzVGNkI3QSIgc3Ryb2tlPSIjNUY2QjdBIiBzdHJva2Utd2lkdGg9IjAiIG9wYWNpdHk9IjEiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDQsMzIxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUY2QjdBIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMiIgeT0iMyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxwYXRoIGQ9Ik0xMCAyNSBoOCBNMTQgMTkgdjYiLz48L2c+PHRleHQgeD0iMzM4IiB5PSIzMzIuMiIgZm9udC1mYW1pbHk9IkludGVyLCAnRGVqYVZ1IFNhbnMnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFEMjQzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjcwMCI+UEMgZXQgbW9iaWxlczwvdGV4dD48dGV4dCB4PSIzMzgiIHk9IjM1MS4yIiBmb250LWZhbWlseT0iSW50ZXIsICdEZWphVnUgU2FucycsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiM1RjZCN0EiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiPk91dGxvb2ssIFRodW5kZXJiaXJkPC90ZXh0PjxkZWZzPjxtYXJrZXIgaWQ9Im10ZWFsIiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgZmlsbD0iIzBFN0M4NiIvPjwvbWFya2VyPjwvZGVmcz48bGluZSB4MT0iNDEwIiB5MT0iMzM1IiB4Mj0iNDcwIiB5Mj0iMzE2IiBzdHJva2U9IiMwRTdDODYiIHN0cm9rZS13aWR0aD0iMi4yIiBtYXJrZXItZW5kPSJ1cmwoI210ZWFsKSIvPjx0ZXh0IHg9IjMzMCIgeT0iMjkwIiBmb250LWZhbWlseT0iSW50ZXIsICdEZWphVnUgU2FucycsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiMwRTdDODYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPklNQVBTIC8gU01UUDwvdGV4dD48cmVjdCB4PSIyNTAiIHk9IjQzMCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI3MCIgcng9IjEwIiBmaWxsPSIjRjJGNEY3IiBzdHJva2U9IiM1RjZCN0EiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjI1MCIgeT0iNDMwIiB3aWR0aD0iNiIgaGVpZ2h0PSI3MCIgcng9IjMiIGZpbGw9IiM1RjZCN0EiIHN0cm9rZT0iIzVGNkI3QSIgc3Ryb2tlLXdpZHRoPSIwIiBvcGFjaXR5PSIxIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjY0LDQ1MSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVGNkI3QSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIiIHk9IjMiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cGF0aCBkPSJNMTAgMjUgaDggTTE0IDE5IHY2Ii8+PC9nPjx0ZXh0IHg9IjM0OCIgeT0iNDYyLjIiIGZvbnQtZmFtaWx5PSJJbnRlciwgJ0RlamFWdSBTYW5zJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxRDI0MzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI3MDAiPk5hdmlnYXRldXI8L3RleHQ+PHRleHQgeD0iMzQ4IiB5PSI0ODEuMiIgZm9udC1mYW1pbHk9IkludGVyLCAnRGVqYVZ1IFNhbnMnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmaWxsPSIjNUY2QjdBIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNDAwIj5hZG1pbmlzdHJhdGV1cjwvdGV4dD48ZGVmcz48bWFya2VyIGlkPSJtbmF2eSIgbWFya2VyV2lkdGg9IjEwIiBtYXJrZXJIZWlnaHQ9IjEwIiByZWZYPSI4LjUiIHJlZlk9IjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMxRjNBNUYiLz48L21hcmtlcj48L2RlZnM+PGxpbmUgeDE9IjQxMCIgeTE9IjQ1NSIgeDI9IjQ3MCIgeTI9IjQzMCIgc3Ryb2tlPSIjMUYzQTVGIiBzdHJva2Utd2lkdGg9IjIuMiIgbWFya2VyLWVuZD0idXJsKCNtbmF2eSkiLz48cmVjdCB4PSI0MTMuOTkiIHk9IjQyNiIgd2lkdGg9IjUyLjAyIiBoZWlnaHQ9IjIwLjk1IiByeD0iNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjAiIG9wYWNpdHk9IjAuOTIiLz48dGV4dCB4PSI0NDAiIHk9IjQzOC41IiBmb250LWZhbWlseT0iSW50ZXIsICdEZWphVnUgU2FucycsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiMxRjNBNUYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPjoxMDk5OTwvdGV4dD48L3N2Zz4="><div class="pied"><b>Version 2.5.2</b> — MCIE Mail pour Debian 13 « trixie » · version Rocky Linux prévue prochainement<br>16 décembre 2026 — Serge Martins · Martins &amp; Cie · inframcie.fr</div></section><section class="menu-integre"><div class="mi-col"><h3 class="nonum">Dans ce guide</h3><ol><li><a href="#1-ce-qu-il-faut">1. Ce qu'il faut</a></li><li><a href="#2-trois-facons-d-installer">2. Trois façons d'installer</a></li><li><a href="#3-methode-a-iso-sur-machine-physique-ou-vmware">3. Méthode A — ISO sur machine physique ou VMware</a></li><li><a href="#4-methode-b-zips-sur-une-debian-13-existante">4. Méthode B — zips sur une Debian 13 existante</a></li><li><a href="#5-apres-l-installation">5. Après l'installation</a></li><li><a href="#6-mettre-a-jour-depuis-github">6. Mettre à jour depuis GitHub</a></li><li><a href="#7-correctif-2-5-1-message-error-5-dans-l-assistant-de-demarrage">7. Correctif 2.5.1 : message « error 5 » dans l'assistant de démarrage</a></li><li><a href="#7-bis-meme-certificat-tls-pour-le-webmail-2-5-2">7 bis. Même certificat TLS pour le webmail (2.5.2)</a></li><li><a href="#8-menus-dans-une-autre-langue-ex-alimentation">8. Menus dans une autre langue (ex. Alimentation)</a></li><li><a href="#9-si-quelque-chose-ne-va-pas">9. Si quelque chose ne va pas</a></li><li><a href="#10-publier-une-nouvelle-version-mainteneur">10. Publier une nouvelle version (mainteneur)</a></li></ol></div><div class="mi-col"><h3 class="nonum">Voir aussi</h3><ul><li><a href="mcie-mail-04-reseau.html">Guide 4 — Réseau</a></li><li><a href="mcie-mail-06-exploitation.html">Guide 6 — Exploitation, § 2.2 bis</a></li><li><a href="mcie-mail-manuel-2-mcie-mail-server.html">Manuel 2 — MCIE Mail Server</a></li><li><a href="mcie-mail-guide-complet.html">Guide complet</a></li></ul></div></section><section class="som-page"><h2 class="nonum">Sommaire</h2><ul class="sommaire"><li class="n2"><a href="#1-ce-qu-il-faut">1. Ce qu'il faut</a></li><li class="n2"><a href="#2-trois-facons-d-installer">2. Trois façons d'installer</a></li><li class="n2"><a href="#3-methode-a-iso-sur-machine-physique-ou-vmware">3. Méthode A — ISO sur machine physique ou VMware</a></li><li class="n3"><a href="#3-1-fabriquer-l-iso">3.1 Fabriquer l'ISO</a></li><li class="n3"><a href="#3-2-copier-l-iso">3.2 Copier l'ISO</a></li><li class="n3"><a href="#3-3-installer">3.3 Installer</a></li><li class="n2"><a href="#4-methode-b-zips-sur-une-debian-13-existante">4. Méthode B — zips sur une Debian 13 existante</a></li><li class="n2"><a href="#5-apres-l-installation">5. Après l'installation</a></li><li class="n2"><a href="#6-mettre-a-jour-depuis-github">6. Mettre à jour depuis GitHub</a></li><li class="n3"><a href="#6-1-depuis-le-portail">6.1 Depuis le portail</a></li><li class="n3"><a href="#6-2-en-console-ou-depuis-le-bureau">6.2 En console ou depuis le bureau</a></li><li class="n3"><a href="#6-3-sans-internet">6.3 Sans Internet</a></li><li class="n3"><a href="#6-4-ce-que-fait-la-mise-a-jour">6.4 Ce que fait la mise à jour</a></li><li class="n3"><a href="#6-5-revenir-en-arriere">6.5 Revenir en arrière</a></li><li class="n2"><a href="#7-correctif-2-5-1-message-error-5-dans-l-assistant-de-demarrage">7. Correctif 2.5.1 : message « error 5 » dans l'assistant de démarrage</a></li><li class="n2"><a href="#7-bis-meme-certificat-tls-pour-le-webmail-2-5-2">7 bis. Même certificat TLS pour le webmail (2.5.2)</a></li><li class="n2"><a href="#8-menus-dans-une-autre-langue-ex-alimentation">8. Menus dans une autre langue (ex. Alimentation)</a></li><li class="n2"><a href="#9-si-quelque-chose-ne-va-pas">9. Si quelque chose ne va pas</a></li><li class="n2"><a href="#10-publier-une-nouvelle-version-mainteneur">10. Publier une nouvelle version (mainteneur)</a></li></ul></section>
+<div class="encadre">
+<p><strong>MCIE Mail pour Debian 13</strong> « trixie » — MCIE Mail Server <strong>2.5.2</strong>, MCIE Webmail <strong>1.0.2</strong>, kit ISO <strong>révision 14</strong>. Une version pour Rocky Linux est prévue prochainement. Dépôt et téléchargements : <a href="https://github.com/mcie-project/mcie-mail">github.com/mcie-project/mcie-mail</a>.</p>
+</div>
+<h2 id="1-ce-qu-il-faut">1. Ce qu'il faut</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Minimum</th>
+<th>Conseillé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processeur</td>
+<td>64 bits x86-64, 2 cœurs</td>
+<td>2 cœurs / 4 threads</td>
+</tr>
+<tr>
+<td>Mémoire</td>
+<td>2 Go (4 Go avec ClamAV)</td>
+<td>6 Go</td>
+</tr>
+<tr>
+<td>Stockage</td>
+<td>20 Go</td>
+<td>SSD ; carte SD acceptée avec <code>mcie-stockage</code></td>
+</tr>
+<tr>
+<td>Réseau</td>
+<td>adresse IP fixe ou bail DHCP réservé</td>
+<td>câble Ethernet</td>
+</tr>
+<tr>
+<td>Domaine</td>
+<td>un nom (ex. <code>inframcie.fr</code>) et l'accès à sa zone DNS</td>
+<td>IP publique fixe, port 25 ouvert chez l'opérateur</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-trois-facons-d-installer">2. Trois façons d'installer</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Méthode</th>
+<th>Pour qui</th>
+<th>Fichiers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. ISO MCIE Mail</strong> (recommandé, machine physique ou VMware)</td>
+<td>installation complète automatique</td>
+<td><code>fabriquer-iso-sur-mail.sh</code> ou <code>mcie-mail-iso-kit-2.5.2-debian13.zip</code> → ISO</td>
+</tr>
+<tr>
+<td><strong>B. Zips sur une Debian 13 existante</strong></td>
+<td>serveur déjà installé</td>
+<td><code>mcie-mail-2.5.2-debian13-applications-server-et-webmail.zip</code></td>
+</tr>
+<tr>
+<td><strong>C. Depuis le dépôt GitHub</strong></td>
+<td>contributeurs</td>
+<td><code>git clone https://github.com/mcie-project/mcie-mail</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-methode-a-iso-sur-machine-physique-ou-vmware">3. Méthode A — ISO sur machine physique ou VMware</h2>
+<h3 id="3-1-fabriquer-l-iso">3.1 Fabriquer l'ISO</h3>
+<p>Sur une machine Debian / Ubuntu (ou la VM « MAIL ») reliée à Internet :</p>
+<pre><code class="language-sh">sudo sh fabriquer-iso-sur-mail.sh            # serveur sans interface graphique par défaut
+sudo sh fabriquer-iso-sur-mail.sh --bureau   # bureau Xfce proposé par défaut
+</code></pre>
+<p>Le script contient le kit <strong>révision 14</strong> ; il télécharge la <em>netinst</em> officielle Debian 13 et produit <code>mcie-mail-2.5.2-debian-13-amd64-netinst.iso</code> (<code>…-bureau.iso</code> avec <code>--bureau</code>). Détails : guide 7 et Manuel 4.</p>
+<h3 id="3-2-copier-l-iso">3.2 Copier l'ISO</h3>
+<ul>
+<li><strong>Machine physique</strong> : clé USB avec Rufus (mode <em>DD</em>) ou Balena Etcher sous Windows, <code>sudo dd if=… of=/dev/sdX bs=4M status=progress</code> sous Linux.</li>
+<li><strong>VMware Workstation Pro</strong> : nouvelle VM « Debian 12/13 64 bits », 2 processeurs, 4 à 6 Go de RAM, disque 40 Go, carte réseau en <strong>pont</strong> (<em>bridged</em>), ISO dans le lecteur CD.</li>
+</ul>
+<h3 id="3-3-installer">3.3 Installer</h3>
+<ol>
+<li>démarrer sur l'ISO, choisir <strong>Installer (assistant graphique) - MCIE Mail</strong> ;</li>
+<li>répondre aux questions : nom du serveur (<code>mail</code>), domaine (<code>inframcie.fr</code>), adresse IP, e-mail Let's Encrypt, type <strong>serveur</strong> ou <strong>bureau</strong>, mots de passe ;</li>
+<li>laisser l'installation se terminer ; au <strong>premier démarrage</strong>, MCIE Mail Server, MCIE Webmail, SSH, énergie, stockage et domaine se configurent seuls (5 à 15 minutes) ;</li>
+<li>ouvrir <code>https://IP-du-serveur:10999</code> (ou le raccourci <strong>MCIE Mail Server Administration</strong> du bureau) et suivre l'<strong>assistant de démarrage</strong>.</li>
+</ol>
+<h2 id="4-methode-b-zips-sur-une-debian-13-existante">4. Méthode B — zips sur une Debian 13 existante</h2>
+<pre><code class="language-sh">sudo apt-get install -y unzip
+unzip mcie-mail-2.5.2-debian13-applications-server-et-webmail.zip
+cd mcie-mail-server-2.5.2 &amp;&amp; sudo sh install.sh --domaine inframcie.fr --hostname mail.inframcie.fr
+cd ../mcie-webmail-1.0.2 &amp;&amp; sudo sh install.sh
+sudo mcie-configurer-domaine --email-le admin@inframcie.fr
+</code></pre>
+<p><code>install.sh</code> installe les paquets Debian, les applications, les commandes <code>mcie-*</code>, les guides et, si un bureau est présent, le menu <strong>Applications › MCIE Mail</strong>.</p>
+<h2 id="5-apres-l-installation">5. Après l'installation</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Commande ou écran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assistant de démarrage</td>
+<td>portail <code>https://IP:10999</code> › assistant</td>
+</tr>
+<tr>
+<td>Routeur physique</td>
+<td><code>sudo mcie-routeur --fichier</code> (annexe B)</td>
+</tr>
+<tr>
+<td>Zone DNS</td>
+<td>portail › DNS, ou la sortie de <code>mcie-configurer-domaine</code> (guide 5)</td>
+</tr>
+<tr>
+<td>Annuaire Synology</td>
+<td>portail › Messagerie › Boîtes liées (annexe A)</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td><code>mc-email-admin --diagnostic</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-mettre-a-jour-depuis-github">6. Mettre à jour depuis GitHub</h2>
+<p>Les nouvelles versions et correctifs sont publiés sur <strong>github.com/mcie-project/mcie-mail</strong> : dans les <strong>Releases</strong> (fichiers <code>mcie-mail-server-X.Y.Z-debian13.zip</code>, <code>mcie-webmail-X.Y.Z-debian13.zip</code>, <code>SHA256SUMS</code>) et dans le dossier <code>telechargements/</code> de la branche <code>main</code>.</p>
+<h3 id="6-1-depuis-le-portail">6.1 Depuis le portail</h3>
+<p><strong>Aide › Mise à jour (GitHub)</strong> : bouton <strong>Vérifier les mises à jour</strong>, puis <strong>Installer la dernière version</strong>. Le journal s'affiche sur la même page ; le portail redémarre à la fin (rechargez la page).</p>
+<h3 id="6-2-en-console-ou-depuis-le-bureau">6.2 En console ou depuis le bureau</h3>
+<pre><code class="language-sh">sudo mcie-mise-a-jour --verifier      # y a-t-il une nouvelle version ?
+sudo mcie-mise-a-jour                 # télécharger, vérifier (SHA-256), sauvegarder, installer
+sudo mcie-mise-a-jour --oui           # sans question
+sudo mcie-mise-a-jour --sans-webmail  # seulement MCIE Mail Server
+sudo mcie-mise-a-jour --branche main  # prendre telechargements/ de la branche main
+</code></pre>
+<p>Sur le bureau : <strong>Applications › MCIE Mail › Mise à jour MCIE Mail</strong>.</p>
+<h3 id="6-3-sans-internet">6.3 Sans Internet</h3>
+<p>Copiez les zips et <code>SHA256SUMS</code> dans un dossier (clé USB), puis :</p>
+<pre><code class="language-sh">sudo mcie-mise-a-jour --depuis /media/usb/mcie
+</code></pre>
+<h3 id="6-4-ce-que-fait-la-mise-a-jour">6.4 Ce que fait la mise à jour</h3>
+<ol>
+<li>lit la version installée et la dernière version publiée ;</li>
+<li>télécharge les zips et <strong>vérifie leur somme SHA-256</strong> (arrêt si elle ne correspond pas) ;</li>
+<li>sauvegarde <code>/opt/mc-email-admin</code>, <code>/opt/mcie-webmail</code>, <code>/etc/mc-email-admin</code>, <code>/etc/mcie-webmail</code> dans <code>/var/backups/mcie/avant-maj-DATE.tar.gz</code> ;</li>
+<li>lance les <code>install.sh</code>, qui <strong>conservent la configuration</strong> et les boîtes aux lettres ;</li>
+<li>écrit tout dans <code>/var/log/mcie-mise-a-jour.log</code>.</li>
+</ol>
+<h3 id="6-5-revenir-en-arriere">6.5 Revenir en arrière</h3>
+<pre><code class="language-sh">sudo tar -xzf /var/backups/mcie/avant-maj-AAAAMMJJ-HHMMSS.tar.gz -C /
+sudo systemctl restart mc-email-admin mcie-webmail
+sudo mcie-reparer
+</code></pre>
+<h2 id="7-correctif-2-5-1-message-error-5-dans-l-assistant-de-demarrage">7. Correctif 2.5.1 : message « error 5 » dans l'assistant de démarrage</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Message complet</th>
+<th>Cause</th>
+<th>Ce que fait la 2.5.1</th>
+<th>Ce que vous faites</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Redémarrage rspamd : … code 5</code> ou <code>Unit … not found</code></td>
+<td>le service n'existe pas : paquet absent (rspamd, redis, clamav, fail2ban…)</td>
+<td>installe automatiquement le paquet manquant, refait un essai, affiche l'extrait du journal du service</td>
+<td>rien ; sinon <code>sudo mcie-reparer</code></td>
+</tr>
+<tr>
+<td><code>[Errno 5] Input/output error</code></td>
+<td>le disque ou la <strong>carte SD</strong> renvoie des erreurs de lecture / écriture</td>
+<td>affiche la marche à suivre au lieu d'une erreur brute</td>
+<td><code>sudo dmesg \| grep -i error</code>, <code>findmnt /</code> ; <code>sudo mcie-reparer</code> ; changer la carte SD si les erreurs continuent</td>
+</tr>
+<tr>
+<td><code>[Errno 30] Read-only file system</code></td>
+<td>le système s'est mis en lecture seule après des erreurs disque</td>
+<td>idem</td>
+<td>redémarrer ; vérifier la carte SD</td>
+</tr>
+<tr>
+<td><code>[Errno 28] No space left on device</code></td>
+<td>disque plein</td>
+<td>idem</td>
+<td><code>df -h</code>, <code>sudo journalctl --vacuum-size=100M</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pour passer en 2.5.1 sur un serveur déjà installé : <code>sudo mcie-mise-a-jour</code> (une fois la version publiée sur GitHub), ou <code>sudo mcie-mise-a-jour --depuis DOSSIER</code> avec les zips, ou réinstallez avec la nouvelle ISO (kit révision 13 ou plus).</p>
+<h2 id="7-bis-meme-certificat-tls-pour-le-webmail-2-5-2">7 bis. Même certificat TLS pour le webmail (2.5.2)</h2>
+<p>Depuis la <strong>2.5.2</strong>, MCIE Webmail présente <strong>le même certificat que la messagerie</strong> (Postfix / Dovecot) : celui de Let's Encrypt pour <code>mail.inframcie.fr</code>, ou vos propres fichiers. Plus d'alerte du navigateur sur <code>https://mail.inframcie.fr:10445</code> dès que la messagerie a un certificat public.</p>
+<pre><code class="language-sh">sudo mcie-certificat-webmail --etat         # compare les certificats servis : SMTP, IMAPS, webmail, portail
+sudo mcie-certificat-webmail                # applique (contrôle clé / certificat, sauvegarde, redémarrage, vérification)
+sudo mcie-certificat-webmail --portail-aussi  # et aussi pour le portail d'administration
+</code></pre>
+<p>Sur un serveur 2.5.1, le script seul suffit : copiez <code>mcie-certificat-webmail.sh</code> sur le serveur et lancez <code>sudo sh mcie-certificat-webmail.sh</code>. Le réglage <code>"certificat": "mcie"</code> de <code>/etc/mcie-webmail/config.json</code> (par défaut) fait suivre le certificat automatiquement ; <code>"certificat": "fichiers"</code> garde les chemins <code>cert</code> / <code>cle</code> indiqués.</p>
+<h2 id="8-menus-dans-une-autre-langue-ex-alimentation">8. Menus dans une autre langue (ex. Alimentation)</h2>
+<p>Si des menus du bureau, par exemple <strong>Paramètres › Alimentation</strong>, s'affichent dans une langue régionale ou incompréhensible :</p>
+<pre><code class="language-sh">sudo mcie-langue --etat   # voir la langue de chaque niveau (système, session, utilisateurs, écran de connexion)
+sudo mcie-langue          # tout remettre en français (fr_FR.UTF-8), puis fermer la session
+</code></pre>
+<p>ou <strong>Applications › MCIE Mail › Remettre le bureau en français</strong>. La commande est lancée automatiquement par <code>install.sh</code>, l'ISO révision 13 et <code>mcie-reparer</code>.</p>
+<h2 id="9-si-quelque-chose-ne-va-pas">9. Si quelque chose ne va pas</h2>
+<ol>
+<li><code>sudo mcie-reparer</code> — réparation en 10 étapes ;</li>
+<li><code>mc-email-admin --diagnostic</code> — services, ports, DNS, certificats ;</li>
+<li><code>sudo mcie-rapport</code> — rapport complet sans aucun mot de passe, copié sur le Bureau ; joignez-le à une <em>Issue</em> sur <a href="https://github.com/mcie-project/mcie-mail/issues">github.com/mcie-project/mcie-mail/issues</a>.</li>
+</ol>
+<h2 id="10-publier-une-nouvelle-version-mainteneur">10. Publier une nouvelle version (mainteneur)</h2>
+<ol>
+<li>changer <code>VERSION</code> dans <code>mcemail/core.py</code> (et <code>mciewebmail/__init__.py</code>) ;</li>
+<li>reconstruire les zips, la documentation et <code>SHA256SUMS</code> ;</li>
+<li>publier avec le script fourni dans <code>publier/</code> du dépôt, <strong>avec Git seulement</strong> : <strong>Windows</strong> : <code>publier-github.bat</code>, <code>publier-github.sh</code> et le zip <code>…depot-github-final.zip</code> dans un même dossier, puis double-clic sur <code>publier-github.bat</code> ; <strong>Linux</strong> : <code>sh publier-github.sh …depot-github-final.zip</code>. Le script pousse le dépôt vers <strong>github.com/mcie-project/mcie-mail</strong> (nouveau commit, historique conservé) avec l'étiquette <code>v2.5.2</code>, puis affiche le lien pour créer la Release (facultative : joindre le contenu de <code>telechargements/</code> et l'ISO) ;</li>
+<li>les serveurs la voient aussitôt dans <strong>Aide › Mise à jour</strong> et avec <code>mcie-mise-a-jour --verifier</code>.</li>
+</ol><p class="haut"><a href="#">↑ Haut de page</a></p></main></body></html>

@@ -1,0 +1,100 @@
+{
+ "tableau-de-bord": [
+  "Services",
+  "Ports",
+  "Ressources",
+  "24 dernières heures"
+ ],
+ "assistant": [
+  "1. Système",
+  "2. Paquets",
+  "6. Certificat TLS",
+  "7. Application",
+  "8. DNS",
+  "Voir les enregistrements"
+ ],
+ "domaines": [
+  "Domaines de messagerie",
+  "Nouveau mot de passe",
+  "Régénérer DKIM",
+  "Ajouter un domaine"
+ ],
+ "comptes": [
+  "Comptes locaux",
+  "Modifier",
+  "Ajouter un compte",
+  "Conserver une copie",
+  "Réponse automatique"
+ ],
+ "alias": [
+  "Alias (4)",
+  "Nouvel alias ou liste de diffusion",
+  "Destinataires"
+ ],
+ "annuaire": [
+  "Source des comptes",
+  "Type d'annuaire",
+  "Base DN",
+  "Compte de lecture (DN)",
+  "Utiliser StartTLS"
+ ],
+ "antispam": [
+  "Antispam Rspamd",
+  "Greylisting",
+  "Antivirus ClamAV",
+  "Seuil « indésirable »"
+ ],
+ "reglages-tls": [
+  "Réception sur le port 10025",
+  "Nom complet du serveur",
+  "Source du certificat",
+  "Utiliser aussi ce certificat"
+ ],
+ "dns": [
+  "IP publique du serveur",
+  "mail._domainkey",
+  "_dmarc"
+ ],
+ "delivrabilite": [
+  "Pourquoi mes messages",
+  "Analyser",
+  "Envoyer le test"
+ ],
+ "ports": [
+  "Redirections à créer",
+  "SMTP (réception)",
+  "Administration (facultatif",
+  "Box FAI"
+ ],
+ "clients": [
+  "Paramètres à donner",
+  "Réception IMAP",
+  "Envoi SMTP",
+  "Depuis le réseau local"
+ ],
+ "diagnostic": [
+  "Lancer le diagnostic",
+  "Vérifier et réparer",
+  "Listes noires"
+ ],
+ "appliquer": [
+  "Appliquer la configuration",
+  "Aperçu"
+ ],
+ "sauvegardes": [
+  "Instantanés",
+  "Télécharger la sauvegarde",
+  "Restaurer une sauvegarde"
+ ],
+ "securite-2fa": [
+  "Mon mot de passe",
+  "Double authentification (TOTP)",
+  "Préparer l'activation",
+  "Administrateurs"
+ ],
+ "journaux": [
+  "Source",
+  "Filtrer",
+  "Afficher"
+ ]
+}

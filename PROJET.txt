@@ -91,6 +91,7 @@ Principes de conception :
 Points à retenir pour un administrateur :
 
 - les services écoutent sur des **ports hauts** (10025, 10993…) ; nftables redirige les ports standard. On peut ainsi tout faire tourner sans conflit sur une machine qui a déjà un serveur web ;
+- **un seul certificat TLS** : depuis la 2.5.2, MCIE Webmail sert le même certificat que Postfix et Dovecot (Let's Encrypt ou vos fichiers), et le suit à chaque renouvellement ;
 - **le webmail n'a aucun droit sur l'annuaire** : pour une première connexion ou un mot de passe oublié, il appelle l'API interne de MCIE Mail Server (en local uniquement, avec une clé dans `/etc/mc-email-admin/interne.cle`), qui seule détient le compte de service LDAP ;
 - côté **routeur physique**, `sudo mcie-routeur` donne le tableau des redirections et les configurations Cisco IOS, MikroTik, nftables, pfSense / OPNsense et box (annexe B) ;
 - les deux applications tournent comme **services systemd** (`mc-email-admin.service`, `mcie-webmail.service`).
@@ -121,7 +122,7 @@ Points à retenir pour un administrateur :
 | `/etc/mcie-webmail/config.json`, `/var/lib/mcie-webmail/` | configuration et données du webmail (contacts, agenda, tâches par utilisateur) |
 | `/usr/share/doc/mcie-mail-server/` | guides PDF et HTML installés |
 
-Commandes installées dans `/usr/local/bin` : `mc-email-admin`, `mcie-webmail`, `mcie-config`, `mcie-configurer-domaine`, `mcie-portail`, `mcie-bureau`, `mcie-ssh`, `mcie-energie`, `mcie-reparer`, `mcie-rapport`, `mcie-stockage`, `mcie-terminal`, `mcie-routeur`.
+Commandes installées dans `/usr/local/bin` : `mc-email-admin`, `mcie-webmail`, `mcie-config`, `mcie-configurer-domaine`, `mcie-portail`, `mcie-bureau`, `mcie-ssh`, `mcie-energie`, `mcie-reparer`, `mcie-rapport`, `mcie-stockage`, `mcie-terminal`, `mcie-routeur`, `mcie-mise-a-jour`, `mcie-langue`, `mcie-certificat-webmail`.
 
 ## 6. Annuaires : LDAP Synology et Active Directory
 
@@ -164,7 +165,7 @@ Chaque utilisateur reçoit ensuite, à son adresse d'inscription, un lien **Prem
 
 ## 8. L'ISO Debian 13 et son installation
 
-Le kit (`iso/`, révision 12) part de l'ISO officielle *netinst* Debian 13 et ajoute un **preseed** :
+Le kit (`iso/`, révision 14) part de l'ISO officielle *netinst* Debian 13 et ajoute un **preseed** :
 
 1. **Questions** au démarrage (debconf) : nom du serveur, domaine, adresse IP, e-mail Let's Encrypt, type d'installation (**serveur** sans interface ou **bureau graphique Xfce**), comptes ;
 2. **Installation** Debian automatique, puis `late.sh` copie les applications dans le système cible ;
@@ -203,6 +204,8 @@ Le projet vise aussi un **petit matériel recyclé** (exemple testé en cible : 
 
 ## 11. Dépannage : réparer, diagnostiquer, rapporter
 
+- `sudo mcie-mise-a-jour` (ou **Aide › Mise à jour** dans le portail) : installe la dernière version publiée sur GitHub, avec contrôle SHA-256 et sauvegarde ; historique des problèmes et correctifs : [CORRECTIFS.md](CORRECTIFS.md).
+
 - `sudo mcie-reparer` : réparation en 10 étapes (paquets, disque, configuration de messagerie régénérée, services, portail, webmail, certificat, réseau, SSH, énergie, bureau) puis rapport ; options `--messagerie`, `--bureau`, `--liste`.
 - `mc-email-admin --diagnostic` : contrôle de chaque service, port, DNS et certificat.
 - `sudo mcie-rapport` : produit `/root/mcie-rapport-HOTE-DATE.txt` (copié sur le Bureau) — matériel, système, services, ports, journaux récents, configuration **sans aucun secret**. C'est le fichier à joindre à une [Issue](https://github.com/mcie-project/mcie-mail/issues).
@@ -225,7 +228,7 @@ Les contributions sont bienvenues : voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 | Type | Fichiers |
 |---|---|
-| **ZIP** | [`telechargements/`](telechargements/) : `mcie-mail-2.5.0-debian13-applications-server-et-webmail.zip` (**MCIE Mail Server + MCIE Webmail** ensemble), `mcie-mail-server-2.5.0-debian13.zip`, `mcie-webmail-1.0.0-debian13.zip`, `mcie-mail-iso-kit-2.5.0-debian13.zip`, `mcie-schema-synology.zip`, `mcie-mail-2.5.0-debian13-documentation-pdf-html.zip` |
+| **ZIP** | [`telechargements/`](telechargements/) : `mcie-mail-2.5.2-debian13-applications-server-et-webmail.zip` (**MCIE Mail Server + MCIE Webmail** ensemble), `mcie-mail-server-2.5.2-debian13.zip`, `mcie-webmail-1.0.2-debian13.zip`, `mcie-mail-iso-kit-2.5.2-debian13.zip`, `mcie-schema-synology.zip`, `mcie-mail-2.5.2-debian13-documentation-pdf-html.zip` |
 | **SH** | `telechargements/fabriquer-iso-sur-mail.sh`, `telechargements/configurer-mail-inframcie.sh`, `mcie-mail-server/install.sh`, `mcie-mail-server/systeme/*.sh`, `mcie-mail-server/bureau/mcie-bureau.sh`, `mcie-webmail/install.sh`, `iso/construire-iso.sh`, `iso/mcie/*.sh` |
 | **PDF** | [`docs/pdf/`](docs/pdf/) : 4 manuels, guides 0 à 10, annexe Synology, guide complet |
 | **HTML** | [`docs/html/`](docs/html/) — commencez par [index.html](docs/html/index.html) |

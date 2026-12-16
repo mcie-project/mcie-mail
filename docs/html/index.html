@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Guides MCIE Mail 2.5.2 pour Debian 13</title><style>/* Guides MCIE Mail — écran (HTML) et impression (PDF, WeasyPrint) */
+:root { --navy:#1F3A5F; --bleu:#2F6FB0; --teal:#0E7C86; --orange:#D9731A; --gris:#5F6B7A; --fond:#F4F6F9; --ligne:#D5DCE5; --texte:#1D2430; }
+* { box-sizing: border-box; }
+html { font-family: Inter, "DejaVu Sans", "Segoe UI", Arial, sans-serif; color: var(--texte); font-size: 15px; line-height: 1.55; }
+body { margin: 0; background: #fff; }
+a { color: var(--bleu); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; font-weight: 700; }
+h1 { font-size: 1.9rem; border-bottom: 4px solid var(--orange); padding-bottom: .3em; margin-top: 1.2em; }
+h2 { font-size: 1.4rem; margin-top: 1.8em; padding-bottom: .2em; border-bottom: 1.5px solid var(--ligne); }
+h3 { font-size: 1.12rem; margin-top: 1.4em; color: var(--teal); }
+p, li { margin: .45em 0; }
+code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: .86em; background: #EEF2F7; padding: .08em .35em; border-radius: 4px; color: #23395B; overflow-wrap: anywhere; }
+pre { background: #1E2633; color: #E8EDF4; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.45; }
+pre code { background: none; color: inherit; padding: 0; font-size: 1em; overflow-wrap: normal; }
+.tw { overflow-x: auto; margin: 1em 0; }
+table { border-collapse: collapse; width: 100%; font-size: .87rem; }
+th { background: var(--navy); color: #fff; text-align: left; padding: 7px 9px; font-weight: 700; }
+td { border-bottom: 1px solid var(--ligne); padding: 6px 9px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--fond); }
+figure { margin: 1.4em 0; text-align: center; }
+figure img { width: 100%; max-width: 960px; height: auto; border: 1px solid var(--ligne); border-radius: 10px; }
+figcaption { font-size: .82rem; color: var(--gris); margin-top: .4em; font-style: italic; }
+.encadre { border-left: 5px solid var(--orange); background: #FCEEDF; padding: 8px 16px; border-radius: 0 8px 8px 0; margin: 1.1em 0; }
+.encadre p { margin: .35em 0; }
+
+/* ---- couverture */
+.couverture { position: relative; background: linear-gradient(160deg, #1F3A5F 0%, #234B73 55%, #0E7C86 100%); color: #fff; padding: 60px 56px; border-radius: 14px; margin: 24px 0 30px; overflow: hidden; }
+.couverture .bandeau { position: absolute; top: 0; left: 0; right: 0; height: 10px; background: var(--orange); }
+.couverture .marque { font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; font-weight: 700; }
+.couverture .num { margin-top: 26px; display: inline-block; background: var(--orange); padding: 4px 14px; border-radius: 20px; font-weight: 700; font-size: .95rem; }
+.couverture h1.titre { color: #fff; border: 0; font-size: 2.6rem; margin: .35em 0 .2em; padding: 0; }
+.couverture .sous { font-size: 1.15rem; opacity: .92; max-width: 760px; }
+.couverture .couv-img { width: 100%; margin: 26px 0 18px; border-radius: 10px; background: #fff; border: 0; }
+.couverture .pied { font-size: .92rem; opacity: .9; border-top: 1px solid rgba(255,255,255,.35); padding-top: 14px; }
+
+/* ---- sommaire */
+.sommaire { list-style: none; padding: 0; margin: 0; }
+.sommaire li { margin: 0; }
+.sommaire li.n1 { font-weight: 700; margin-top: .7em; color: var(--navy); font-size: 1.02em; }
+.sommaire li.n2 { font-weight: 600; margin-top: .35em; }
+.sommaire li.n3 { padding-left: 1.4em; font-size: .93em; }
+.som-page h2.nonum { border: 0; }
+.partie > h1 { page-break-before: always; }
+
+/* ---- écran : navigation latérale */
+@media screen {
+  nav.cote { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; overflow-y: auto; background: var(--fond); border-right: 1px solid var(--ligne); padding: 18px 16px 40px; font-size: .86rem; }
+  .cote-titre { font-weight: 800; color: var(--navy); font-size: 1rem; margin-bottom: 10px; }
+  nav .guides { list-style: none; padding: 0; margin: 0 0 14px; border-bottom: 1px solid var(--ligne); padding-bottom: 10px; }
+  nav .guides li { margin: 3px 0; }
+  nav .guides a { font-weight: 600; }
+  main { margin-left: 300px; padding: 10px 48px 80px; max-width: 1180px; }
+  .som-page { display: none; }
+  @media (max-width: 900px) { nav.cote { position: static; width: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--ligne); } main { margin-left: 0; padding: 8px 16px 60px; } .couverture { padding: 34px 22px; } }
+  body.index main { margin-left: 300px; max-width: 900px; }
+  .carte { border: 1px solid var(--ligne); border-left: 6px solid var(--teal); border-radius: 10px; padding: 6px 20px; margin: 16px 0; }
+  .carte h2 { border: 0; }
+}
+
+/* ---- impression / PDF */
+@media print {
+  nav.cote { display: none; }
+  html { font-size: 10pt; line-height: 1.45; }
+  @page { size: A4; margin: 20mm 16mm 18mm 16mm;
+    @top-left { content: "MCIE Mail"; font: 700 8pt Inter, "DejaVu Sans"; color: #1F3A5F; }
+    @top-right { content: string(titre); font: 8pt Inter, "DejaVu Sans"; color: #5F6B7A; }
+    @bottom-right { content: "Page " counter(page) " / " counter(pages); font: 8pt Inter, "DejaVu Sans"; color: #5F6B7A; }
+    @bottom-left { content: "inframcie.fr — Martins & Cie"; font: 8pt Inter, "DejaVu Sans"; color: #5F6B7A; }
+  }
+  @page couv { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; } @bottom-left { content: none; } }
+  main { string-set: titre attr(data-titre); }
+  .couverture { page: couv; height: 297mm; margin: 0; border-radius: 0; padding: 26mm 20mm 18mm; page-break-after: always; }
+  .couverture h1.titre { font-size: 30pt; }
+  .couverture .sous { font-size: 13pt; }
+  .couverture .couv-img { margin: 14mm 0 10mm; }
+  .couverture .pied { position: absolute; bottom: 18mm; left: 20mm; right: 20mm; }
+  .som-page { page-break-after: always; }
+  .som-page .sommaire a::after { content: leader('.') target-counter(attr(href), page); color: #5F6B7A; }
+  .som-page .sommaire a { color: var(--texte); }
+  .som-page .sommaire li.n2 { margin-top: .5em; }
+  h1 { page-break-before: auto; font-size: 20pt; }
+  h2 { font-size: 14pt; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; page-break-after: avoid; }
+  h2, h3 { break-after: avoid; }
+  figure { page-break-inside: avoid; margin: 10px 0 14px; }
+  figure img { max-width: 100%; border-radius: 6px; }
+  table { font-size: 8.2pt; }
+  th, td { padding: 4px 6px; }
+  tr { page-break-inside: avoid; }
+  pre { font-size: 7.6pt; white-space: pre-wrap; page-break-inside: avoid; }
+  code { font-size: 8pt; }
+  .encadre { page-break-inside: avoid; }
+  a { color: inherit; }
+}
+
+/* ---- menus (version 2) */
+.menu-haut { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; }
+.menu-haut a { background: var(--navy); color: #fff; padding: 6px 11px; border-radius: 6px; font-size: .82rem; font-weight: 600; text-decoration: none; }
+.menu-haut a:hover, .menu-haut a.actif { background: var(--orange); }
+.menu-guide { border: 1px solid var(--ligne); border-top: 5px solid var(--orange); border-radius: 10px; padding: 6px 22px 16px; margin: 20px 0; }
+.menu-table td.mnum { font-size: 1.6em; font-weight: 800; color: var(--orange); text-align: center; width: 48px; vertical-align: middle; }
+.menu-table td span { color: var(--gris); font-size: .92em; }
+.haut { text-align: right; font-size: .85rem; }
+.couverture h1.titre { bookmark-level: none; }
+h2.nonum, h3.nonum { bookmark-level: none; }
+@media screen {
+  .menu-haut { position: sticky; top: 0; z-index: 5; background: #fff; padding: 8px 0; border-bottom: 1px solid var(--ligne); }
+}
+@media print {
+  .menu-haut, .haut { display: none; }
+  .menu-guide { page-break-after: always; border-radius: 0; }
+  .menu-guide h2 { bookmark-level: 1; bookmark-label: "Menu du guide"; }
+  .som-page h2 { bookmark-level: 1; bookmark-label: "Sommaire"; }
+}
+
+/* ---- menus intégrés (version 3) */
+.menu-integre { display: flex; gap: 22px; border: 1px solid var(--ligne); border-top: 5px solid var(--teal); border-radius: 10px; padding: 8px 20px 12px; margin: 18px 0 26px; background: #FBFCFD; }
+.menu-integre .mi-col { flex: 1; }
+.menu-integre h3 { margin: .5em 0 .4em; color: var(--teal); }
+.menu-integre ul { list-style: none; padding: 0; margin: 0; }
+.menu-integre li { margin: 3px 0; }
+.menu-integre ol { margin: 0; padding-left: 1.4em; }
+.menu-integre ol li { margin: 2px 0; }
+.menu-integre li.ici a { font-weight: 800; color: var(--orange); }
+.mnum2 { display: inline-block; min-width: 1.6em; text-align: center; background: var(--navy); color: #fff; border-radius: 4px; font-weight: 700; font-size: .85em; margin-right: 4px; }
+li.ici .mnum2 { background: var(--orange); }
+.menu-partie { border-left: 5px solid var(--teal); background: #F3F8F9; padding: 6px 16px 10px; border-radius: 0 8px 8px 0; margin: 10px 0 18px; }
+.menu-partie h3 { margin: .4em 0; color: var(--teal); }
+.menu-partie ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+.mp-autres { font-size: .85em; color: var(--gris); margin-top: .6em; }
+.nav-bas { display: flex; justify-content: space-between; gap: 12px; margin: 34px 0 10px; padding-top: 12px; border-top: 2px solid var(--ligne); }
+.nav-bas a { background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: .9rem; }
+figure img[src^="data:image/jpeg"] { box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+@media print {
+  .menu-integre { page-break-inside: avoid; background: #fff; }
+  .menu-integre h3 { bookmark-level: none; }
+  .menu-partie { page-break-inside: avoid; }
+  .menu-partie h3 { bookmark-level: none; }
+  .nav-bas { page-break-inside: avoid; }
+  .nav-bas a { color: #fff; }
+  .menu-integre, .menu-partie { font-size: 9pt; }
+}
+.menu-integre ol, .menu-partie ol { list-style: none; padding-left: 0; }
+figure img { width: auto; max-width: 100%; }
+@media print {
+  figure img { max-height: 180mm; width: auto; max-width: 100%; }
+  figure { page-break-inside: avoid; }
+}
+
+ul.guides li.sep{margin:10px 0 4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7;list-style:none}
+.carte.manuel{border-left:5px solid #0b6e8a}
+</style></head><body class="index"><nav class="cote"><div class="cote-titre">MCIE Mail 2.5.2<br><small>pour Debian 13</small></div><ul class="guides"><li><a href="mcie-mail-rapport-projet.html">Rapport de projet</a></li><li><a href="mcie-mail-annexe-schema-synology.html">Annexe A — Schéma Synology</a></li><li><a href="mcie-mail-annexe-routeur-physique.html">Annexe B — Routeur physique</a></li><li><a href="mcie-mail-annexe-installation-mise-a-jour.html">Annexe C — Installation et mise à jour</a></li><li><a href="mcie-mail-manuel-1-installation-iso.html">Manuel 1 — Installer et configurer l&#x27;ISO Debian 13 avec les applications web</a></li><li><a href="mcie-mail-manuel-2-mcie-mail-server.html">Manuel 2 — MCIE Mail Server : l&#x27;application d&#x27;administration</a></li><li><a href="mcie-mail-manuel-3-mcie-webmail.html">Manuel 3 — MCIE Webmail : la messagerie web des utilisateurs</a></li><li><a href="mcie-mail-manuel-4-creation-iso.html">Manuel 4 — Créer l&#x27;ISO Debian 13 avec les applications intégrées</a></li><li><a href="mcie-mail-guide-complet.html">Guides 0 à 10 — Guide complet</a></li><li><a href="mcie-mail-guide-complet.html">Guide complet</a></li><li><a href="mcie-mail-00-de-a-a-z.html">Guide 0 — De A à Z</a></li><li><a href="mcie-mail-01-installation.html">Guide 1 — Guide d&#x27;installation</a></li><li><a href="mcie-mail-02-configuration-base.html">Guide 2 — Guide de configuration de base</a></li><li><a href="mcie-mail-03-interface.html">Guide 3 — Guide de l&#x27;interface d&#x27;administration</a></li><li><a href="mcie-mail-04-reseau.html">Guide 4 — Guide réseau</a></li><li><a href="mcie-mail-05-dns.html">Guide 5 — Guide DNS et délivrabilité</a></li><li><a href="mcie-mail-06-exploitation.html">Guide 6 — Guide d&#x27;exploitation</a></li><li><a href="mcie-mail-07-construction-iso.html">Guide 7 — Guide de construction de l&#x27;ISO</a></li><li><a href="mcie-mail-08-points-critiques.html">Guide 8 — Guide des points critiques</a></li><li><a href="mcie-mail-09-mise-en-service.html">Guide 9 — Guide d&#x27;utilisation et de mise en service</a></li><li><a href="mcie-mail-10-webmail.html">Guide 10 — Guide du webmail MCIE Webmail</a></li></ul></nav><main><h1>Documentation MCIE Mail 2.5.2 pour Debian 13</h1><p>16 décembre 2026</p><p><b>MCIE Mail pour Debian 13</b> « trixie » — une <b>version pour Rocky Linux</b> est prévue prochainement. Active Directory : pas encore testé (liaison testée avec le LDAP Server du Synology).</p><h2 id="annexes">Rapport de projet et annexes</h2><div class="carte"><h2><a href="mcie-mail-annexe-installation-mise-a-jour.html">Annexe — Installation et mise à jour — Guide d&#x27;installation et de mise à jour</a></h2><p>Installer MCIE Mail Server et MCIE Webmail sur Debian 13 (ISO, zips ou machine physique), mettre à jour depuis GitHub (profil mcie-project), appliquer le correctif 2.5.1 « error 5 », revenir en arrière</p><p><a href="../pdf/mcie-mail-annexe-installation-mise-a-jour.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-rapport-projet.html">Rapport de projet — Rapport de projet — MCIE Mail pour Debian 13</a></h2><p>Contexte, objectifs, cahier des charges, architecture, choix techniques, sécurité, réalisation, tests, difficultés rencontrées, livrables et perspectives (version Rocky Linux)</p><p><a href="../pdf/mcie-mail-rapport-projet.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-annexe-routeur-physique.html">Annexe — Routeur physique — Configuration du routeur physique pour le serveur MCIE Mail</a></h2><p>Box, routeur et pare-feu devant la machine qui héberge MCIE Mail Server et MCIE Webmail — adresse fixe, redirections, Cisco IOS, MikroTik, nftables, pfSense / OPNsense, box opérateur, double NAT, split DNS, vérifications</p><p><a href="../pdf/mcie-mail-annexe-routeur-physique.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-annexe-schema-synology.html">Annexe — LDAP Synology — Installer le schéma MCIE Mail Server sur le Synology en ligne de commande</a></h2><p>Attributs mail2 et mcieMailEtat, classe mcieMailCompte — SSH, copie du paquet schéma, installation par script ou à la main, vérification, retour arrière, dépannage</p><p><a href="../pdf/mcie-mail-annexe-schema-synology.pdf">PDF</a></p></div><h2>Les quatre manuels</h2><div class="carte manuel"><h2><a href="mcie-mail-manuel-1-installation-iso.html">Manuel 1 — Installer et configurer l&#x27;ISO Debian 13 avec les applications web</a></h2><p>De la machine vide au serveur en service : ISO (serveur ou bureau graphique), installation pas à pas, configuration de base en ligne de commande ou en mode graphique, assistant mcie-config (IP, DNS, nom, messagerie, LDAP/AD, admin), portail MCIE Mail Server et webmail, points critiques</p><p>Guides 0, 1, 2, 9, 8 · <a href="../pdf/mcie-mail-manuel-1-installation-iso.pdf">PDF</a></p></div><div class="carte manuel"><h2><a href="mcie-mail-manuel-2-mcie-mail-server.html">Manuel 2 — MCIE Mail Server : l&#x27;application d&#x27;administration</a></h2><p>L&#x27;interface page par page (captures annotées), la mise en ligne (ports, box, FAI, pare-feu, DNS, délivrabilité) et l&#x27;exploitation au quotidien (comptes, annuaire, clients, sécurité, sauvegardes, dépannage)</p><p>Guides 3, 4, 5, 6 · <a href="../pdf/mcie-mail-manuel-2-mcie-mail-server.pdf">PDF</a></p></div><div class="carte manuel"><h2><a href="mcie-mail-manuel-3-mcie-webmail.html">Manuel 3 — MCIE Webmail : la messagerie web des utilisateurs</a></h2><p>Connexion par la seule adresse e-mail, courrier en trois volets, calendrier, contacts, tâches, règles et réponse automatique ; installation, configuration et administration</p><p>Guides 10 · <a href="../pdf/mcie-mail-manuel-3-mcie-webmail.pdf">PDF</a></p></div><div class="carte manuel"><h2><a href="mcie-mail-manuel-4-creation-iso.html">Manuel 4 — Créer l&#x27;ISO Debian 13 avec les applications intégrées</a></h2><p>Le kit de construction (révision 7) : fabrication en une commande, sous Linux ou Windows, thème MCIE du menu de démarrage, choix serveur / bureau, webmail intégré, personnalisation, tests, publication GitHub, points critiques</p><p>Guides 7, 8 · <a href="../pdf/mcie-mail-manuel-4-creation-iso.pdf">PDF</a></p></div><div class="carte manuel"><h2><a href="mcie-mail-guide-complet.html">Guides 0 à 10 — Guide complet</a></h2><p>Tous les guides en un seul document : installation, configuration, interface, réseau, DNS, exploitation, construction de l&#x27;ISO, points critiques, mise en service, webmail</p><p>Guides 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 · <a href="../pdf/mcie-mail-guide-complet.pdf">PDF</a></p></div><h2>Les guides séparés</h2><div class="carte"><h2><a href="mcie-mail-00-de-a-a-z.html">Guide 0 — De A à Z</a></h2><p>Du PC vide au premier e-mail envoyé — le parcours complet en 10 étapes, avec renvoi vers le guide détaillé de chaque étape</p><p><a href="../pdf/mcie-mail-00-de-a-a-z.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-01-installation.html">Guide 1 — Guide d&#x27;installation</a></h2><p>ISO net install Debian 13 (serveur en ligne de commande ou bureau graphique), install.sh, machines virtuelles et premiers pas</p><p><a href="../pdf/mcie-mail-01-installation.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-02-configuration-base.html">Guide 2 — Guide de configuration de base</a></h2><p>Le serveur Debian 13, en ligne de commande ou en mode graphique — adresse IP fixe, nom, DNS, heure, sudo, SSH, mises à jour et mise en réseau local</p><p><a href="../pdf/mcie-mail-02-configuration-base.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-03-interface.html">Guide 3 — Guide de l&#x27;interface d&#x27;administration</a></h2><p>MCIE Mail Server page par page — captures d&#x27;écran annotées, rôle de chaque zone, ordre des réglages et pièges à éviter</p><p><a href="../pdf/mcie-mail-03-interface.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-04-reseau.html">Guide 4 — Guide réseau</a></h2><p>Ports, box des fournisseurs d&#x27;accès, routeurs, pare-feu, IPv6 et hébergement à domicile</p><p><a href="../pdf/mcie-mail-04-reseau.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-05-dns.html">Guide 5 — Guide DNS et délivrabilité</a></h2><p>Zone DNS publique, hébergeurs, DNS local, certificats, SPF, DKIM, DMARC, PTR et MTA-STS</p><p><a href="../pdf/mcie-mail-05-dns.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-06-exploitation.html">Guide 6 — Guide d&#x27;exploitation</a></h2><p>Comptes, annuaire LDAP / AD, clients de messagerie, sécurité, sauvegardes, dépannage et commandes</p><p><a href="../pdf/mcie-mail-06-exploitation.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-07-construction-iso.html">Guide 7 — Guide de construction de l&#x27;ISO</a></h2><p>Kit ISO 2.5.2 révision 14 — fabriquer (choix serveur ou bureau à l&#x27;installation, thème MCIE, menu MCIE Mail et fond d&#x27;écran du bureau), personnaliser, tester et publier l&#x27;ISO MCIE Mail (Debian 13 net install)</p><p><a href="../pdf/mcie-mail-07-construction-iso.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-08-points-critiques.html">Guide 8 — Guide des points critiques</a></h2><p>Les blocages réellement rencontrés, du kit ISO à la délivrabilité — symptôme, cause, solution</p><p><a href="../pdf/mcie-mail-08-points-critiques.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-09-mise-en-service.html">Guide 9 — Guide d&#x27;utilisation et de mise en service</a></h2><p>Du premier démarrage au serveur complet — l&#x27;assistant mcie-config (adresse IP, DNS, nom, messagerie, annuaire LDAP/AD, administrateur, webmail), puis le portail, pas à pas</p><p><a href="../pdf/mcie-mail-09-mise-en-service.pdf">PDF</a></p></div><div class="carte"><h2><a href="mcie-mail-10-webmail.html">Guide 10 — Guide du webmail MCIE Webmail</a></h2><p>La messagerie web des utilisateurs — connexion par la seule adresse e-mail, courrier en trois volets, calendrier, contacts, tâches, règles et absence ; installation et administration</p><p><a href="../pdf/mcie-mail-10-webmail.pdf">PDF</a></p></div></main></body></html>

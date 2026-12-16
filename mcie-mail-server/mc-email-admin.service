@@ -1,0 +1,17 @@
+[Unit]
+Description=MCIE Mail Server (administration web du serveur de messagerie)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=PYTHONPATH=/opt/mc-email-admin
+# Ports lus dans la configuration : administration 10999, HTTP public 10080, HTTPS public 10443
+ExecStart=/usr/bin/python3 -m mcemail --bind 0.0.0.0
+Restart=on-failure
+RestartSec=3
+UMask=0022
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,41 @@
+Template: mcie/type
+Type: select
+Choices-C: serveur, bureau
+Choices: Serveur en ligne de commande (sans interface graphique), Bureau graphique Xfce (Firefox ouvert sur l'administration)
+Default: serveur
+Description: Type d'installation de Debian 13 :
+ Serveur en ligne de commande : le plus léger et le plus sûr ; l'administration de MCIE Mail Server
+ s'ouvre depuis un autre ordinateur (https://IP-DU-SERVEUR:10999). L'adresse du portail est affichée
+ à l'écran de connexion et à chaque ouverture de session (commande : mcie-portail).
+ .
+ Bureau graphique Xfce : environ 1,5 Go de plus ; Firefox s'ouvre directement sur l'administration,
+ avec un raccourci « Administration MCIE Mail Server » sur le bureau et dans le menu.
+
+Template: mcie/domaine
+Type: string
+Description: Domaine de messagerie (MCIE Mail Server) :
+ Domaine des adresses e-mail que ce serveur va gérer, par exemple inframcie.fr.
+ .
+ Laissez vide pour le renseigner plus tard dans l'interface web (assistant de démarrage).
+
+Template: mcie/hostname
+Type: string
+Description: Nom complet du serveur de messagerie :
+ Nom public du serveur, par exemple mail.inframcie.fr. Il doit figurer dans le DNS
+ (enregistrement A) et dans l'enregistrement MX du domaine. Les clients (Outlook,
+ Thunderbird, smartphones) utiliseront ce nom, jamais l'adresse IP.
+
+Template: mcie/email-le
+Type: string
+Description: E-mail pour Let's Encrypt (facultatif) :
+ Adresse qui ne dépend pas de ce serveur (Gmail, Free…). Si elle est renseignée, le premier
+ démarrage configure le domaine avec mcie-configurer-domaine et demande le certificat public
+ de mail.inframcie.fr (ou du nom saisi) : l'enregistrement A et la redirection 80 -> 10080 de la box
+ doivent déjà être en place. Sinon le certificat auto-signé est gardé.
+ .
+ Laissez vide pour le demander plus tard : sudo mcie-configurer-domaine --email-le ...
+
+Template: mcie/domaine-invalide
+Type: error
+Description: Nom invalide
+ Saisissez un nom de la forme exemple.fr (lettres, chiffres, tirets et points, sans espace).
